@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rush LK - ණය අයදුම්පත</title>
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#10251f;--line:#c5d3ce;--main:#08735a;--hi:#ffc83d}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1a17;--card:#152622;--ink:#e8f2ef;--line:#2f4a43;--main:#1f9d7c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Sinhala",system-ui,sans-serif}
+header{background:var(--main);color:#fff;padding:20px;font-size:28px;font-weight:800;border-bottom:6px solid var(--hi)}
+main{max-width:480px;margin:auto;padding:16px}
+#bar{display:flex;gap:6px;margin-bottom:12px}
+#bar i{flex:1;height:6px;background:var(--line)}
+#bar i.on{background:var(--hi)}
+section{display:none;background:var(--card);padding:18px;border-radius:12px}
+section.on{display:block}
+h2{margin:0 0 8px;font-size:19px}
+label{display:block;margin-top:12px;font-weight:600}
+input,select,textarea{width:100%;padding:11px;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+input[type=checkbox]{width:auto;margin-right:8px}
+button{font:inherit;font-weight:700;padding:11px 18px;border:0;border-radius:8px;background:var(--main);color:#fff;margin-top:14px;cursor:pointer}
+button.alt{background:var(--line);color:var(--ink)}
+.nav{display:flex;justify-content:space-between}
+video,.shot{width:100%;border-radius:8px;margin-top:8px;background:#000}
+.hide{display:none}
+.err{color:#d33;font-weight:600}
+body{background:linear-gradient(var(--main) 0 190px,var(--bg) 190px) no-repeat var(--bg);min-height:100vh}
+header{background:none;border:0;max-width:480px;margin:auto;padding:28px 20px 8px;font-size:34px}
+header small{display:block;font-size:15px;font-weight:500;opacity:.9}
+#bar i{border-radius:9px;background:#ffffff55}#bar i.on{background:var(--hi)}
+section{padding:22px;border-radius:20px;box-shadow:0 12px 30px #0002}
+input,select,textarea{border-radius:12px;border-width:1.5px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--hi);border-color:var(--main)}
+button{border-radius:30px;padding:13px 28px}
+.up{position:relative;text-align:center;border:2px dashed var(--line);border-radius:16px;padding:18px;margin-top:14px;cursor:pointer}
+.up input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.up:focus-within{outline:3px solid var(--hi)}
+.up b,.up span{display:block}.up span{font-weight:400;font-size:14px;opacity:.75}
+.up img{width:100%;max-height:220px;object-fit:contain;border-radius:10px}
+.up.done{border:2px solid var(--main)}
+.hide{display:none!important}
+
+#offersec{text-align:center}
+.ring{width:64px;height:64px;margin:18px auto;border:6px solid var(--line);border-top-color:var(--main);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.wabtn{display:inline-block;margin-top:14px;padding:13px 26px;border-radius:30px;background:#25D366;color:#fff;font-weight:700;text-decoration:none}
+
+#login{max-width:340px;margin:60px auto 0;background:var(--card);padding:26px;border-radius:20px;box-shadow:0 12px 30px #0002;text-align:center}
+#login h2{margin-top:0}
+#login input{text-align:center}
+#login .err{min-height:20px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>Rush LK<small>ඉක්මන් online ණය අයදුම්පත</small></header>
+<div id="login">
+<h2>පිවිසෙන්න</h2>
+<label>Username<input id="lu" autocomplete="username"></label>
+<label>Password<input id="lp" type="password" autocomplete="current-password"></label>
+<p class="err" id="le"></p>
+<button type="button" id="lbtn" style="width:100%">පිවිසෙන්න</button>
+</div>
+<main class="hide" id="main">
+<div id="bar"><i></i><i></i><i></i><i></i><i></i></div>
+<form id="f" novalidate>
+<section>
+<h2>ඔබේ විස්තර</h2>
+<label>මුල් නම<input required></label>
+<label>අවසාන නම<input required></label>
+<label>ජාතික හැඳුනුම්පත් අංකය<input id="nic" required maxlength="12" pattern="([0-9]{9}[VX]|[0-9]{12})" placeholder="901234567V හෝ 199012345678" title="පරණ: අංක 9 + V/X. අලුත්: අංක 12" autocapitalize="characters"></label>
+<label>ස්ත්‍රී පුරුෂ භාවය<select required><option value="">තෝරන්න</option><option>පුරුෂ</option><option>ස්ත්‍රී</option></select></label>
+<label>ලිපිනය<textarea required rows="2"></textarea></label>
+<label>WhatsApp අංකය<input type="tel" required pattern="0\d{9}" placeholder="07XXXXXXXX"></label>
+<label>උපන් දිනය<input type="date" id="dob" required></label>
+<label><input type="checkbox" required>ණය අයදුම්පත පරීක්ෂා කිරීම සඳහා මගේ විස්තර සහ ඡායාරූප Rush LK වෙත ලබා දීමට එකඟ වෙමි.</label>
+</section>
+<section>
+<h2>රැකියා විස්තර</h2>
+<label>වැඩ කරන ආයතනයේ නම<input required></label>
+<label>මාසික වැටුප (රු.)<input type="number" min="0" required></label>
+<label>මාසික වැටුප් වාර්තාව (ඇත්නම්)<input type="file" accept="image/*" id="slip"></label>
+<img class="shot hide" id="slipv" alt="වැටුප් වාර්තාව">
+</section>
+<section>
+<h2>ඡායාරූප</h2>
+<p>අකුරු පැහැදිලිව පෙනෙන photos upload කරන්න.</p>
+<label class="up"><input type="file" accept="image/*" required><img class="hide" alt=""><b>හැඳුනුම්පතේ ඉදිරිපස</b><span>Photo එක තෝරන්න ඔබන්න</span></label>
+<label class="up"><input type="file" accept="image/*" required><img class="hide" alt=""><b>හැඳුනුම්පතේ පිටුපස</b><span>Photo එක තෝරන්න ඔබන්න</span></label>
+<label class="up"><input type="file" accept="image/*" required><img class="hide" alt=""><b>ඔබේ selfie ඡායාරූපය</b><span>Photo එක තෝරන්න ඔබන්න</span></label>
+</section>
+<section>
+<h2>ඔබව සම්බන්ධ කරගත හැකි තවත් අංක දෙකක්</h2>
+<p>ඔවුන්ගේ අවසරය ඇතිව ලබා දෙන්න.</p>
+<label>පළමු අංකය<input type="tel" required pattern="0\d{9}"></label>
+<label>නම<input required></label>
+<label>ඔබට ඇති සම්බන්ධය<input required></label>
+<label>දෙවන අංකය<input type="tel" required pattern="0\d{9}"></label>
+<label>නම<input required></label>
+<label>ඔබට ඇති සම්බන්ධය<input required></label>
+</section>
+<section id="offersec">
+<div id="spin">
+<div class="ring"></div>
+<p>ඔබගේ තොරතුරු පරීක්ෂා කරමින්...</p>
+</div>
+<div id="offer" class="hide">
+<h2>ඔබට ලබා ගත හැකි මුදල</h2>
+<p>ඔබට ලබා ගත හැකි මුදල දැනගැනීමට අපගේ නියෝජිතයා සම්බන්ධ කර ගන්න.</p>
+<a id="wa" class="wabtn" href="#" target="_blank" rel="noopener">WhatsApp එකෙන් අහන්න</a>
+</div>
+</section>
+<p class="err" id="e" role="alert"></p>
+<div class="nav" id="nav"><button type="button" class="alt" id="back">ආපසු</button><button type="button" id="next">ඊළඟ</button></div>
+</form>
+</main>
+<script>
+(function(){
+const U='1410',P='1410@';
+if(sessionStorage.getItem('rushlk_in')==='1'){document.getElementById('login').remove();document.getElementById('main').classList.remove('hide');return}
+document.getElementById('lbtn').onclick=()=>{
+  const u=document.getElementById('lu').value.trim(),p=document.getElementById('lp').value;
+  if(u===U&&p===P){sessionStorage.setItem('rushlk_in','1');document.getElementById('login').remove();document.getElementById('main').classList.remove('hide')}
+  else document.getElementById('le').textContent='Username හෝ Password වැරදියි.'
+};
+})();
+
+const $=id=>document.getElementById(id),S=[...document.querySelectorAll('section')];
+let step=0;
+$('dob').max=new Date().toISOString().slice(0,10);
+$('nic').oninput=e=>e.target.value=e.target.value.replace(/\s/g,'').toUpperCase();
+document.querySelectorAll('.up').forEach(l=>{const i=l.querySelector('input'),p=l.querySelector('img'),t=l.querySelector('span');
+  i.onchange=()=>{const f=i.files[0];p.classList.toggle('hide',!f);l.classList.toggle('done',!!f);
+    if(f)p.src=URL.createObjectURL(f);t.textContent=f?'වෙනස් කිරීමට ඔබන්න':'Photo එක තෝරන්න ඔබන්න'}});
+function show(){
+  $('e').textContent='';
+  S.forEach((s,i)=>s.classList.toggle('on',i===step));
+  [...$('bar').children].forEach((b,i)=>b.className=i<=step?'on':'');
+  $('back').style.visibility=step?'visible':'hidden';
+  $('next').textContent=step===3?'විස්තර යවන්න':'ඊළඟ';
+  $('nav').classList.toggle('hide',step===4);
+  if(step===4)runOffer();
+  scrollTo(0,0);
+}
+function runOffer(){
+  $('spin').classList.remove('hide');$('offer').classList.add('hide');
+  $('wa').href='https://wa.me/94772937772?text='+encodeURIComponent('මම Rush LK හරහා ණයක් ඉල්ලුවා. මට ලබා ගත හැකි මුදල දැනගන්න ඕනා.');
+  setTimeout(()=>{
+    $('spin').classList.add('hide');$('offer').classList.remove('hide');
+  },2600);
+}
+$('slip').onchange=e=>{const f=e.target.files[0];$('slipv').classList.toggle('hide',!f);if(f)$('slipv').src=URL.createObjectURL(f)};
+$('next').onclick=()=>{
+  const bad=[...S[step].querySelectorAll('input,select,textarea')].find(x=>!x.checkValidity());
+  if(bad){if(bad.type==='file'){$('e').textContent='Photos තුනම upload කරන්න.'}else bad.reportValidity();return}
+  step++;show();
+};
+$('back').onclick=()=>{step--;show()};
+$('f').onsubmit=e=>e.preventDefault();
+show();
+</script>
+</body>
+</html>
